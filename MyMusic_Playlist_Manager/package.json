@@ -1,0 +1,10 @@
+
+{
+  "name": "mymusic-playlist-manager",
+  "version": "1.0.0",
+  "description": "MyMusic Playlist Manager",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
