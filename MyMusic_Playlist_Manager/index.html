@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyMusic — Playlist Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span>♫</span></div><span>my<span class="brand-accent">music</span></span>
+      </div>
+      <div class="side-label">YOUR LIBRARY</div>
+      <button class="nav-item active"><span class="nav-icon">▤</span> Playlist Manager</button>
+      <div class="sidebar-bottom">
+        <div class="mini-equalizer"><i></i><i></i><i></i><i></i><i></i></div>
+        <p>Good music.<br><b>Good mood.</b></p><span class="side-note">PROJECT 04 · DATA STRUCTURES</span>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">YOUR PERSONAL MUSIC SPACE</div>
+          <h1>Playlist <span>Manager</span></h1>
+        </div>
+        <div class="top-right"><span class="status-dot"></span><span>System online</span>
+          <div class="avatar">M</div>
+        </div>
+      </header>
+      <section class="welcome-row">
+        <div>
+          <h2>Made for your next favorite song.</h2>
+          <p>Organize your queue, play tracks, and keep your recent history close.</p>
+        </div>
+        <div class="wave-art">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </section>
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-top"><span>IN YOUR PLAYLIST</span><span class="stat-icon purple">♫</span></div><strong
+            id="songCount">0</strong><small>songs waiting to play</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>TOTAL DURATION <em class="bonus-tag">BONUS</em></span><span
+              class="stat-icon orange">◷</span></div><strong id="totalDuration">0:00</strong><small>auto-calculated from
+            the linked list</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>RECENTLY PLAYED</span><span class="stat-icon green">↗</span></div><strong
+            id="historyCount">0<span class="muted-count"> / 5</span></strong><small>tracks in your history stack</small>
+        </article>
+      </section>
+      <section class="content-grid">
+        <div class="left-column">
+          <article class="panel add-panel">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">BUILD YOUR QUEUE</div>
+                <h3>Add a new song</h3>
+              </div><span class="heading-icon">＋</span>
+            </div>
+            <form id="songForm">
+              <div class="form-grid">
+                <label>SONG ID<input id="songId" type="number" min="1" placeholder="e.g. 101" required></label>
+                <label>SONG TITLE<input id="songTitle" type="text" maxlength="70" placeholder="Enter song title"
+                    required></label>
+                <label>ARTIST<input id="artist" type="text" maxlength="60" placeholder="Artist name" required></label>
+                <label>DURATION (SECONDS)<input id="duration" type="number" min="1" placeholder="e.g. 210"
+                    required></label>
+              </div>
+              <div class="upload-area">
+                <div class="upload-copy"><strong>Have a music file on your device?</strong><small>Choose an audio file
+                    and we'll fill in its title and duration.</small></div>
+                <label class="file-picker">＋ Choose audio file<input id="audioFile" type="file"
+                    accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac,.webm"></label>
+                <div id="selectedFile" class="selected-file">No audio file selected — you can still add a song manually.
+                </div>
+              </div>
+              <div class="form-bottom">
+                <div class="radio-wrap"><span>INSERT AT</span><label class="choice"><input type="radio" name="position"
+                      value="end" checked><span>End of playlist</span></label><label class="choice"><input type="radio"
+                      name="position" value="front"><span>Front of playlist</span></label></div><button
+                  class="primary-btn" type="submit">Add song <span>↗</span></button>
+              </div>
+            </form>
+          </article>
+          <article class="panel playlist-panel">
+            <div class="panel-heading playlist-heading">
+              <div>
+                <div class="eyebrow">UP NEXT</div>
+                <h3>Your playlist <span class="count-pill" id="queueCount">0</span></h3>
+              </div><button id="clearSearch" class="text-btn">Clear search</button>
+            </div>
+            <div class="search-row"><span>⌕</span><input id="searchInput" type="text"
+                placeholder="Search by song ID, title or artist..."><button id="searchBtn">Search</button></div>
+            <div id="searchResult" class="search-result" aria-live="polite"></div>
+            <div class="table-head"><span># /
+                ID</span><span>SONG</span><span>ARTIST</span><span>DURATION</span><span>ACTION</span></div>
+            <div id="playlistRows" class="playlist-rows">
+              <div class="empty-state">
+                <div class="empty-disc">♫</div><b>Your playlist is waiting</b><span>Add your first song to get
+                  started.</span>
+              </div>
+            </div>
+            <div class="playlist-footer"><span id="playlistFoot">0 songs in queue</span><span class="ds-tag">SINGLY
+                LINKED LIST</span></div>
+          </article>
+        </div>
+        <div class="right-column">
+          <article class="now-card">
+            <div class="now-top"><span>NOW PLAYING</span><span class="live-pill"><i></i> READY</span></div>
+            <div class="album-art">
+              <div class="album-glow"></div>
+              <div class="vinyl">
+                <div class="vinyl-center">♫</div>
+              </div>
+              <div class="art-label">MY MUSIC<br><small>PLAY YOUR DAY</small></div>
+            </div>
+            <div class="now-info">
+              <div>
+                <h3 id="nowTitle">Nothing playing</h3>
+                <p id="nowArtist">Choose a song from your playlist</p>
+              </div><span class="now-duration" id="nowDuration">--:--</span>
+            </div>
+            <div class="progress-track">
+              <div></div>
+            </div>
+            <div class="time-labels"><span>00:00</span><span>READY TO PLAY</span></div>
+            <button id="playBtn" class="play-btn"><span>▶</span> Play next song</button>
+            <audio id="audioPlayer" class="audio-player" controls></audio>
+            <p class="play-hint">Playing removes the first song from your queue.</p>
+          </article>
+          <article class="panel history-panel">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">THE GOOD OLD SONGS</div>
+                <h3>Recent history</h3>
+              </div><span class="history-stack-icon">▤</span>
+            </div>
+            <div id="historyRows" class="history-rows">
+              <div class="history-empty">Your recently played songs will show up here.</div>
+            </div>
+            <div class="history-footer"><span>LAST 5 PLAYED</span><span class="ds-tag">ARRAY STACK · LIFO</span></div>
+          </article>
+          <article class="tip-card"><span class="tip-star">✳</span>
+            <div><b>Quick tip</b>
+              <p>Use search to find an unplayed song by its ID or title. You can remove any song before it reaches the
+                player.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <footer>MYMUSIC PLAYLIST MANAGER <span>BUILT WITH DATA STRUCTURES</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+
+</html>
